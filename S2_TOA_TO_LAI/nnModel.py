@@ -22,6 +22,7 @@ def relu_forward(x):
     return out, cache
 
 def predict(inputs, arrModel):
+    """Run a flat list of (W, b) pairs as a stack of dense+ReLU layers and return the final activations."""
     nLayers = int(len(arrModel) / 2)
     r = inputs
     for i in range(nLayers):

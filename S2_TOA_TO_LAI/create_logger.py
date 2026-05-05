@@ -1,5 +1,6 @@
 import logging
 def create_logger():
+    """Return the package-level ``S2_TOA_TO_LAI`` logger, attaching a stderr handler on first call."""
     logger = logging.getLogger('S2_TOA_TO_LAI')
     logger.setLevel(logging.DEBUG)
     if not logger.handlers:

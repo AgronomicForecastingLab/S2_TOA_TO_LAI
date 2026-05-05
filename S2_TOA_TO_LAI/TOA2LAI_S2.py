@@ -34,8 +34,8 @@ def TOA2LAI_S2(aoi = None,
                vrt_dir = '~/MCD43_VRT/',
                processingAOI = None,
               ):
-
-    s2TileDirs = getS2Files(aoi = aoi, 
+    """Query, download, atmospherically correct, and run LAI retrieval over Sentinel-2 scenes."""
+    s2TileDirs = getS2Files(aoi = aoi,
                              tiles = tiles, 
                              latlon = latlon, 
                              start = start, 
@@ -139,6 +139,7 @@ def AC_LAI(fname, mcd43 = '~/MCD43/',vrt_dir = '~/MCD43_VRT/', jasmin=False, aoi
     return siacOutput
 
 def save_lai(array, exampleFile):
+    """Write a 2-D LAI array to a tiled, DEFLATE-compressed Int16 GeoTIFF aligned to ``exampleFile``."""
     logger.info('Saving LAI into file.')
     g = gdal.Open(exampleFile)
     toa_dir = os.path.dirname(exampleFile)

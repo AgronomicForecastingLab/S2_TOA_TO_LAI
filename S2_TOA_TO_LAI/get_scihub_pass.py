@@ -11,6 +11,7 @@ logger = create_logger()
 test_url = 'https://scihub.copernicus.eu/dhus/search?q=*&rows=25'
 
 def loginScihub():
+    """Prompt for, validate, and persist Copernicus Scihub credentials in ``S2_TOA_TO_LAI/.scihub_auth``."""
     if os.path.exists(file_path + '/.scihub_auth'):
         try:
             username, password = np.loadtxt(file_path + '/.scihub_auth', dtype=str)
