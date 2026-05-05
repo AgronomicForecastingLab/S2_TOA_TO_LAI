@@ -155,6 +155,7 @@ def queryScihub(wkt = None,
                  valPixThresh = 0,
                  searchStr = None
                ):
+    """Search Copernicus Scihub for Sentinel-2 scenes matching the given AOI/tile/time/cloud filters."""
     loginScihub()
     # only sentinel 2 supported at the moment
     platformname = 'Sentinel-2'
@@ -203,6 +204,7 @@ def queryScihub(wkt = None,
     return temp
 
 def downS2FileGoogle(feeds, s2FileDir = './'):
+    """Download Sentinel-2 scenes (or selected band files) from the Google Cloud public bucket via ``gsutil``."""
     urlFnames = []
     for i in feeds:
         urls = i.downloadUrls
@@ -318,6 +320,7 @@ def downS2GoogleScihub(feeds, s2FileDir = './'):
 
 
 def downS2FileScihub(feeds, s2FileDir = './'):
+    """Download Sentinel-2 scenes (or selected band files) directly from Scihub, in parallel (max 2 streams)."""
     urlFnames = []
     for i in feeds:
         urls = i.downloadUrls
@@ -386,6 +389,7 @@ def getS2Files(aoi = None,
                searchStr = None,
                s2FileDir = './'
                ):
+    """High-level helper: query Scihub for AOI/lat-lon/tile inputs, download via Google+Scihub, return SAFE dirs."""
     wkts = []
     rets = []
     if aoi is not None:
